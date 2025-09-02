@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+            *{
+        margin:0px;
+        padding:0px;
+        box-sizing: border-box;
+    }
+    body{
+        background-image: url("na.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        height:100vh;
+    }
+    .h{
+        float:left;
+        margin-left:20px;
+        color:#ff7200;
+        margin-top:20px;
+    }
+    .navbar{
+        float: left;
+        width: 100px;
+        height:70px;
+    }
+    ul{
+        float: left;
+        display:flex;
+        justify-content: center;
+        align-items: center;
+    }
+    ul li{
+        list-style:none;
+        margin-left:62px;
+        margin-top:27px;
+        font-size: 14px;
+    }
+    ul li a{
+        text-decoration:none;
+        color:white;
+        font-family:Arial, Helvetica, sans-serif;
+        font-weight: bold;
+        transition:0.4s easy-in-out;
+    }
+    ul li a:hover{
+        color:#ff7200;
+    }
+    .inp{
+        width:200px;
+        float:left;
+        margin-left: 570px;
+        margin-top: 27px;
+        display:flex;
+    }
+    .inp1{
+        background:transparent;
+        border:2px solid #ff7200;
+        width:200px;
+        color:black;
+        border-right:none;
+    }
+    .inp1:hover{
+        border:2px solid #ff7200;
+    }
+    .inp1:focus{
+        outline: none;
+    }
+    .btn1:focus{
+        outline:none;
+    }
+    .btn1 {
+        background-color: #ff7200;
+        color: white;
+        border: none;
+        height: 27px;
+        padding: 10px 20px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+    }
+    .text{
+        float:left;
+        margin-left:-150px;
+        margin-top: 40px;
+    }
+    .wd{
+        color:white;
+        font-weight: bold;
+        font-size: 35px;
+    }
+    .d{
+        color:#ff7200;
+        font-weight: bold;
+        font-size: 35px;
+    }
+    .c{
+        color:white;
+        font-weight: bold;
+        font-size: 35px;
+    }
+    .text div{
+        text-align: start;
+        margin-top:25px;
+        color:white;
+        width:300px;
+    }
+    .text button{
+        margin-top: 10px;
+        padding: 5px 25px;
+        color:skyblue;
+        background-color: #ff7200;
+        border:none;
+        border-radius:4px;
+    }
+    .login-div{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height:350px;
+        float:right;
+        background-color: rgba(0,0,0,0.5);
+        margin-right: 78px;
+        margin-top:80px;
+        width:300px;
+        border-radius: 4px;
+    }
+    .login-div form div{
+        background-color:white;
+        color:#ff7200;
+        padding: 5px 85px;
+        margin-top: 20px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size:15px;
+    }
+    .login-div form{
+        display: flex;
+        flex-direction: column;   
+    }
+    .inpt{
+        margin-top: 30px;
+        background: transparent;
+        border-bottom:1px solid #ff7200;
+        border-top:none;
+        border-left: none;
+        border-right: none;
+    }
+    .inpt:focus{
+        outline:none;
+    }
+    .lb2{
+        margin-top:25px;
+        padding-block:7px;
+        background-color: #ff7200;
+        border:none;
+        color: #000000;
+        border-radius:5px;
+        cursor:pointer;
+    }
+    .lb2:hover{
+        background-color: #fff;
+        color:#ff7200;
+    }
+    .text-space{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    .text-space p{
+        margin-top: 10px;
+        color:white;
+    }
+    .ak{
+        text-decoration: none;
+        color:#ff7200;
+    }
+    .jsb:hover{
+        background-color: #fff;
+        color: #ff7200;
+    }
+    </style>
+</head>
+<body>
+    <h2 class="h">ZeeSam</h2>
+    <div class="navbar">
+        <ul>
+            <li><a href="#">home</a></li>
+            <li><a href="#">about</a></li>
+            <li><a href="#">service</a></li>
+            <li><a href="#">design</a></li>
+            <li><a href="#">contact</a></li>
+        </ul>
+    </div>
+    <div class="inp"><input class="inp1" type="text" placeholder="Type to text">
+     <button class="btn1">search</button></div>
+     <div class="text">
+         <h2 class="wd">web design &</h2>
+         <h2 class="d">development</h2>
+         <h2 class="c">course</h2>
+        <div> <p>Today's VS Code tip: Emmet lorem Just type lorem in #html to generate a paragraph of dummy text. Control how much text is generated with a number suffix, such as lorem10 to generate 10 words of dummy text You can also combine lorem with other Emmet abbreviations</p></div>
+        <button class="jsb">join us</button>
+     </div>
+     <div class="login-div">
+         <form>
+             <div>Login Here</div>
+             <input type="text" placeholder="enter the name" class="inpt">
+             <input type="password" placeholder="enter the password" class="inpt">
+             <button class="lb2">Login</button>
+         </form>
+         <div class="text-space">
+             <p>Dont have an account</p>
+             <p><a href="login.html" class="ak">sign up</a> here</p> 
+             <p>login with</p>     
+         </div>
+     </div>
+</body>
+</html>

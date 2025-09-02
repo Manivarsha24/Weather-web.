@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Web App</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha384-k6RqeWeci5ZR/Lv4MR0sA0FfDOM8d7j2z4x5c5e5e5e5e5e5e5e5e5e5e5e5e5" crossorigin="anonymous">
+<style>
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ecebf1;
+    background-image: url('https://source.unsplash.com/1600x900/?landscape');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 100%;
+}
+
+
+.card {
+    background: rgba(220, 218, 224, 0.952);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(11.5px);
+    -webkit-backdrop-filter: blur(11.5px);
+    border-radius: 10px;
+    border: 1px solid rgba(43, 10, 230, 0.18);
+    color: rgb(16, 167, 226);
+    padding: 2em;
+    border-radius: 30px;
+    width: 150%;
+    max-width: 420px;
+    margin: 1em;
+    overflow: hidden;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button {
+    margin: 0.5em;
+    border-radius: 50%;
+    border: none;
+    height: 44px;
+    width: 44px;
+    outline: none;
+    background: rgba(58, 175, 230, 0.25);
+    color: rgb(16, 20, 231);
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+input.search-bar {
+    border: none;
+    outline: none;
+    padding: 0.4em 1em;
+    border-radius: 24px;
+    background: rgba(201, 8, 8, 0.3);
+    color: white;
+    font-family: inherit;
+    font-size: 105%;
+    width: calc(100% - 100px);
+}
+
+button:hover {
+    background: #ec28286b;
+}
+
+h1.temp {
+    margin: 0;
+    margin-bottom: 0.4em;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+}
+
+.description {
+    text-transform: capitalize;
+    margin-left: 8px;
+}
+
+.weather.loading {
+    visibility: hidden;
+    max-height: 20px;
+    position: relative;
+}
+
+.weather.loading:after {
+    visibility: visible;
+    content: "Loading...";
+    color: white;
+    position: absolute;
+    top: 0;
+    left: 20px;
+}
+
+.js-tilt-glare {
+    border-radius: 10px;
+}
+
+a {
+    margin-top: 7%;
+    color: inherit;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+</style>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="card">
+        <div class="search">
+            <input type="text" class="search-bar" placeholder="Search">
+            <button><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024" height="1.5em" width="1.5em" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M909.6 854.5L649.9 594.8C690.2 542.7 712 479 712 412c0-80.2-31.3-155.4-87.9-212.1-56.6-56.7-132-87.9-212.1-87.9s-155.5 31.3-212.1 87.9C143.2 256.5 112 331.8 112 412c0 80.1 31.3 155.5 87.9 212.1C256.5 680.8 331.8 712 412 712c67 0 130.6-21.8 182.7-62l259.7 259.6a8.2 8.2 0 0 0 11.6 0l43.6-43.5a8.2 8.2 0 0 0 0-11.6zM570.4 570.4C528 612.7 471.8 636 412 636s-116-23.3-158.4-65.6C211.3 528 188 471.8 188 412s23.3-116.1 65.6-158.4C296 211.3 352.2 188 412 188s116.1 23.2 158.4 65.6S636 352.2 636 412s-23.3 116.1-65.6 158.4z">
+                    </path>
+                </svg></button>
+        </div>
+        <div class="weather loading">
+            <h2 class="city">Weather in Hyderabad</h2>
+            <h1 class="temp">25.02°C</h1>
+            <div class="flex">
+                <img src="https://openweathermap.org/img/wn/04n.png" alt="" class="icon" />
+                <div class="description">Cloudy</div>
+            </div>
+            <div class="humidity">Humidity: 91%</div>
+            <div class="wind">Wind speed: 63.05 km/h</div>
+        </div>
+
+    </div>
+    <!--Vanilla tilt.js Library Refer- https://micku7zu.github.io/vanilla-tilt.js/ -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script>
+        VanillaTilt.init(document.querySelectorAll(".card"), {
+            max: 4,
+            speed: 800,
+            scale: 1.03,
+            glare: true,
+            "max-glare": 0.5,
+        });
+    </script>
+</body>
+<script>
+let weather = {
+    apiKey: "f5fbd128d9ae4d2aaea140756251003", //API key
+    fetchWeather: function(city) {
+        fetch(
+                "https://api.weatherapi.com/v1/current.json?key=" +
+                this.apiKey +
+                "&q=" +
+                city
+            )
+            .then((response) => {
+                if (!response.ok) {
+                    alert("Invalid location");
+                    throw new Error("Invalid location");
+                }
+                return response.json();
+            })
+            .then((data) => this.displayWeather(data))
+            .catch((error) => {
+                console.error("Error fetching weather data:", error);
+            });
+    },
+    displayWeather: function(data) {
+        const {
+            name,
+            region,
+            country
+        } = data.location;
+        const {
+            temp_c,
+            humidity
+        } = data.current;
+        const {
+            text,
+            icon
+        } = data.current.condition;
+        const {
+            wind_kph
+        } = data.current;
+
+        document.querySelector(".city").innerText = "Weather in " + name + ", " + region + ", " + country;
+        document.querySelector(".icon").src = icon;
+        document.querySelector(".description").innerText = text;
+        document.querySelector(".temp").innerText = temp_c + "°C";
+        document.querySelector(".humidity").innerText = "Humidity: " + humidity + "%";
+        document.querySelector(".wind").innerText = "Wind speed: " + wind_kph + " km/h";
+        document.querySelector(".weather").classList.remove("loading");
+        // document.body.style.backgroundImage = "url('https://source.unsplash.com/1600x900/?" + name + "')";
+        switch (data.current.condition.text) {
+                case 'Mist':
+                    document.body.style.backgroundImage = "url('static/css/mistbg.jpg')";
+                    break;
+                case 'Partly Cloudy':
+                    document.body.style.backgroundImage = "url('static/css/partcloudybg2.jpg')";
+                    break;
+                case 'Partly cloudy':
+                    document.body.style.backgroundImage = "url('static/css/partcloudybg2.jpg')";
+                    break;
+                case 'Cloudy':
+                    document.body.style.backgroundImage = "url('static/css/cloudybg.jpg')";
+                    break;
+                case 'Clear':
+                    document.body.style.backgroundImage = "url('static/css/clearbg2.jpg')";
+                    break;
+                case 'Rain':
+                    document.body.style.backgroundImage = "url('static/css/rainbg.jpg')";
+                    break;
+                case 'Snow':
+                    document.body.style.backgroundImage = "url('static/css/snowbg.jpg')";
+                    break;
+                case 'Moderate snow':
+                    document.body.style.backgroundImage = "url('static/css/snowbg.jpg')";
+                    break;
+                case 'Sunny':
+                    document.body.style.backgroundImage = "url('static/css/sunnybg.jpg')";
+                    break;
+                case 'Light rain':
+                    document.body.style.backgroundImage = "url('static/css/lrainbg.jpg')";
+                    break;
+                case 'Light rain shower':
+                    document.body.style.backgroundImage = "url('static/css/lrainbg.jpg')";
+                    break;
+                case 'Patchy rain possible':
+                    document.body.style.backgroundImage = "url('static/css/rainbg.jpg')";
+                    break;    
+                case 'Patchy light rain with thunder':
+                    document.body.style.backgroundImage = "url('static/css/rainbg.jpg')";
+                    break;
+                case 'Moderate rain':
+                    document.body.style.backgroundImage = "url('static/css/lrainbg.jpg')";
+                    break;
+                case 'Overcast':
+                    document.body.style.backgroundImage = "url('static/css/overcastbg.jpg')";
+                    break; 
+                case 'Patchy rain nearby':
+                    document.body.style.backgroundImage = "url('static/css/rainbg.jpg')";
+                    break;
+                case 'Moderate or heavy rain with thunder':
+                     document.body.style.backgroundImage = "url('static/css/lightningbg.jpg')";
+                     break;
+                case 'Moderate rain at times':
+                     document.body.style.backgroundImage = "url('static/css/lrainbg.jpg')";
+                     break;
+                case 'Heavy rain at times':
+                     document.body.style.backgroundImage = "url('static/css/hrain.jpg')";
+                     break;
+                case 'Patchy light snow in area with thunder':
+                    document.body.style.backgroundImage = "url('static/css/snowbg.jpg')";
+                    break;
+                case 'Light sleet':
+                    document.body.style.backgroundImage = "url('static/css/lightsleet.jpg')";
+                    break;
+                case 'Moderate or heavy rain shower':
+                     document.body.style.backgroundImage = "url('static/css/lrainbg.jpg')";
+                     break;
+                case 'Fog':
+                     document.body.style.backgroundImage = "url('static/css/fog.jpg')";;
+                     break;
+                default:
+                    document.body.style.backgroundImage = "url('static/css/na.jpg')";
+                    break;
+            }
+    },
+    search: function() {
+        this.fetchWeather(document.querySelector(".search-bar").value);
+    },
+};
+
+document.querySelector(".search button").addEventListener("click", function() {
+    weather.search();
+});
+
+document.querySelector(".search-bar").addEventListener("keyup", function(event) {
+    if (event.key === "Enter") {
+        weather.search();
+    }
+});
+
+// Fetch weather for a default location on page load
+weather.fetchWeather("Hyderabad");
+</script>
+</html>

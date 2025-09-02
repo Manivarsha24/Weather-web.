@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Login Page</title>
+  <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-image: url('kk.jpg') ;
+        background-size: cover;
+        }
+
+        .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        }
+
+        .login-form {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        }
+
+        .login-form h1 {
+        margin-bottom: 20px;
+        }
+
+        .login-form input {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        }
+
+        .spb{
+        width: 90%;
+        padding: 10px;
+        background-color: #3498db;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        }
+
+        .login-form button:hover {
+        background-color: #2980b9;
+        }
+
+        .al{
+          text-decoration: none;
+          color:#fff;
+          font-size:15px;
+        }
+        .spb:hover{
+          background-color: #fff;
+        }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-form">
+      <h1>sign-up</h1>
+      <form>
+        <p class="p1"></p>
+        <input class="i1" type="text" placeholder="Username">
+        <p class="p2"></p>
+        <input class="i2" type="password" placeholder="Password">
+        <button type="submit" class="spb"><a href="login2.html" class="al">sign-up</a></button>
+      </form>
+    </div>
+  </div>
+</body>
+<script>
+
+  const usernameInput = document.querySelector('.i1');
+  const passwordInput = document.querySelector('.i2');
+  const usernamePlaceholder = document.querySelector('.p1');
+  const passwordPlaceholder = document.querySelector('.p2');
+
+
+  usernameInput.addEventListener('click', displayUsername);
+  passwordInput.addEventListener('click', displayPassword);
+  usernameInput.addEventListener('mouseleave', removePlaceholders);
+  passwordInput.addEventListener('mouseleave', removePlaceholders);
+
+  function displayUsername() {
+    usernamePlaceholder.textContent = "username";
+  }
+
+  function displayPassword() {
+    passwordPlaceholder.textContent = "password";
+  }
+
+  function removePlaceholders() {
+    usernamePlaceholder.style.transationProperty="addEventListner";
+    usernamePlaceholder.style.transationDelay="2s";
+    passwordPlaceholder.style.transationProperty="addEventListner";
+    passwordPlaceholder.style.transationDelay="2s";
+    usernamePlaceholder.textContent = "";
+    passwordPlaceholder.textContent = "";
+  }
+</script>
+</html>

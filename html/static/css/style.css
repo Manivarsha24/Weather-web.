@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-image: url('kk.jpg') ;
+    background-size: cover;
+    }
+
+    .login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    }
+
+    .login-form {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    }
+
+    .login-form h1 {
+    margin-bottom: 20px;
+    }
+
+    .login-form input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    }
+
+    .spb{
+    width: 90%;
+    padding: 10px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    }
+
+    .login-form button:hover {
+    background-color: #2980b9;
+    }
+
+    .al{
+      text-decoration: none;
+      color:#fff;
+      font-size:15px;
+    }
+    .spb:hover{
+      background-color: #fff;
+    }
